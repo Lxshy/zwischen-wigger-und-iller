@@ -145,12 +145,16 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 }
 
 /* etwas breiter als die Textspalte, mittig */
-.tafel {
+.tafelrahmen {
   position: relative;
   left: 50%;
   width: min(58rem, 100vw - 2.5rem);
   transform: translateX(-50%);
 }
+/* Bezugsrahmen für unsichtbare Screenreader-Texte in der Tafel, sonst ragen sie beim Schieben aus der Seite */
+.tafel { position: relative; }
+/* Hinweis nur auf schmalen Bildschirmen, siehe unten */
+.schieben { display: none; }
 .tafel:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .tafel table {
   width: 100%;
@@ -237,12 +241,53 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 /* Schmale Bildschirme: Tafel bleibt lesbar breit und lässt sich in ihrem Rahmen seitlich schieben */
 @media (max-width: 46rem) {
-  .tafel { overflow-x: auto; }
+  .tafel { overflow-x: auto; padding-right: 2rem; }
   .tafel table { min-width: 42rem; }
   .tafel th { position: static; }
   .tafel td[colspan] { text-align: left; }
   .tafel td[colspan] .unter { text-align: center; }
+  /* Namen mit Fussnotenziffer nicht mitten im Wort oder vor der Ziffer umbrechen */
+  .tafel .unter > span { padding-inline: 0.1rem; overflow-wrap: normal; hyphens: manual; }
+
+  /* Damit man sieht, dass sich die Tafel schieben lässt: Hinweiszeile, sichtbarer Rollbalken
+     und ein auslaufender rechter Rand, der am Ende der Tafel verschwindet. */
+  .schieben {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0 0 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--feldlinie);
+    font-weight: bold;
+  }
+  .schieben span { font-size: 1.3em; line-height: 1; }
+  .tafelrahmen::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 3rem;
+    background: linear-gradient(to right, rgb(255 255 255 / 0), var(--bg) 80%);
+    pointer-events: none;
+  }
+  .tafel { scrollbar-width: thin; scrollbar-color: var(--frage) var(--feld); }
+  .tafel::-webkit-scrollbar { height: 8px; }
+  .tafel::-webkit-scrollbar-track { background: var(--feld); }
+  .tafel::-webkit-scrollbar-thumb { background: var(--frage); }
 }
+/* Wo der Browser es kann, blendet der rechte Rand am Ende der Tafel aus */
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 46rem) {
+    .tafelrahmen { timeline-scope: --tafel; }
+    .tafel { scroll-timeline: --tafel x; }
+    .tafelrahmen::after {
+      animation: rand-weg linear both;
+      animation-timeline: --tafel;
+      animation-range: 85% 100%;
+    }
+  }
+}
+@keyframes rand-weg { to { opacity: 0; } }
 
 @media (max-width: 30rem) {
   html { font-size: 100%; }
