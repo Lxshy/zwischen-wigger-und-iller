@@ -153,8 +153,6 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 }
 /* Bezugsrahmen für unsichtbare Screenreader-Texte in der Tafel, sonst ragen sie beim Schieben aus der Seite */
 .tafel { position: relative; }
-/* Regionen als Beschriftung im Feld: nur in der Handy-Ansicht sichtbar, am Bildschirm sagen es die Spalten */
-.tafel .wo { display: none; }
 .tafel:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .tafel table {
   width: 100%;
@@ -239,44 +237,116 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   white-space: nowrap;
 }
 
-/* Schmale Bildschirme (Handy): keine Tabelle zum Schieben, sondern eine Liste von oben (älteste) nach unten.
-   Jede Zeile der Tabelle wird zu einer Gruppe, jedes Feld zu einer Karte; die Regionen stehen als
-   Beschriftung in der Karte statt als Spalten. Leere Felder fallen weg. */
+/* Schieberegler über der Tafel (wird von tafel.js nur eingefügt, wenn die Tafel breiter ist als der Bildschirm).
+   Bleibt beim Scrollen oben stehen: Text, Pfeile, Regler und darunter die Regionennamen, die mit der Tafel mitlaufen. */
+.schieber {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding-top: 0.5rem;
+  background: var(--bg);
+}
+.schiebertext {
+  margin: 0 0 0.35rem;
+  font-weight: bold;
+  text-align: center;
+}
+.regler {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.pfeil {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.pfeil:disabled { border-color: var(--feldlinie); color: var(--feldlinie); cursor: default; }
+.pfeil:focus-visible, .regler input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.regler input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.regler input::-webkit-slider-runnable-track { height: 0.6rem; border-radius: 0.3rem; background: var(--feldlinie); }
+.regler input::-moz-range-track { height: 0.6rem; border-radius: 0.3rem; background: var(--feldlinie); }
+.regler input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 3.5rem;
+  height: 1.6rem;
+  margin-top: -0.5rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: var(--text);
+}
+.regler input::-moz-range-thumb {
+  width: 3.5rem;
+  height: 1.6rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: var(--text);
+}
+.kopfleiste {
+  margin-top: 0.35rem;
+  overflow: hidden;
+  border-bottom: 2px solid var(--text);
+}
+.kopfzeile {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 0.45rem 4px;
+  font-size: 1.05em;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.kopfzeile sup { font-size: 0.7em; line-height: 0; }
+/* Hülle um den Text breiter Felder (von tafel.js eingefügt); am Bildschirm ohne Wirkung */
+.haft { display: block; }
+
+/* Schmale Bildschirme (Handy): Die Tafel bleibt eine Tabelle in lesbarer Breite und wird seitlich geschoben,
+   mit dem Finger oder mit dem Schieberegler darüber. */
 @media (max-width: 46rem) {
-  .zeittafel { font-size: 0.85rem; }
   .tafelrahmen { left: auto; width: auto; transform: none; }
-  .tafel table, .tafel tbody, .tafel tr, .tafel td { display: block; }
-  .tafel thead, .tafel td.leer { display: none; }
-  .tafel tr { margin: 0 0 1.25rem; }
-  .tafel tr:last-child { margin-bottom: 0; }
-  .tafel td {
-    margin: 0 0 4px;
-    padding: 0.6rem 0.75rem 0.7rem;
-    text-align: left;
+  .tafel { overflow-x: auto; }
+  .tafel table { min-width: 42rem; }
+  .tafel th { position: static; box-shadow: none; }
+  .tafel td[colspan] { text-align: left; }
+  .tafel td[colspan] .unter { text-align: center; }
+  /* Namen mit Fussnotenziffer nicht mitten im Wort oder vor der Ziffer umbrechen */
+  .tafel .unter > span { padding-inline: 0.1rem; overflow-wrap: normal; hyphens: manual; }
+  /* Text breiter Felder wandert beim Schieben mit und bleibt im sichtbaren Bereich lesbar */
+  .mit-schieber .haft {
+    display: inline-block;
+    position: sticky;
+    left: 0.6rem;
+    max-width: calc(var(--sicht, 100vw) - 1.6rem);
+    vertical-align: top;
   }
-  .tafel td.notiz { padding-block: 0.35rem; }
-  .tafel .wo {
-    display: block;
-    margin: 0 0 0.3rem;
-    color: var(--muted);
-    font-size: 0.8em;
-    font-weight: bold;
-    letter-spacing: 0.05em;
-    hyphens: manual;
+  /* Die Regionennamen stehen in der Leiste; die Kopfzeile der Tabelle bleibt für Vorleseprogramme erhalten, nimmt aber keinen Platz ein */
+  .mit-schieber .tafel th {
+    height: 0;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
   }
-  .tafel .unter {
-    display: block;
-    margin: 0.6rem -0.75rem -0.7rem;
-  }
-  .tafel .unter > span {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.75rem;
-    padding: 0.4rem 0.75rem 0.45rem;
-    text-align: left;
-  }
-  .tafel .unter > span .wo { margin: 0.1em 0 0; }
-  .tafel .unter.eins > span { display: block; }
 }
 
 @media (max-width: 30rem) {
