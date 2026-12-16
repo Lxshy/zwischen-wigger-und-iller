@@ -130,19 +130,6 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   font-size: 0.78rem;
   line-height: 1.4;
 }
-.legende {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 1rem;
-  color: var(--muted);
-}
-.muster {
-  flex: none;
-  width: 1.75rem;
-  height: 0.9rem;
-  border: 1.5px dashed var(--frage);
-}
 
 /* etwas breiter als die Textspalte, mittig */
 .tafelrahmen {
@@ -151,7 +138,6 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   width: min(58rem, 100vw - 2.5rem);
   transform: translateX(-50%);
 }
-/* Bezugsrahmen für unsichtbare Screenreader-Texte in der Tafel, sonst ragen sie beim Schieben aus der Seite */
 .tafel { position: relative; }
 .tafel:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .tafel table {
@@ -189,7 +175,17 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .tafel .art { display: block; font-size: 0.92em; }
 .tafel .zeit { display: block; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
 .tafel .ort { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.92em; }
-.tafel .ort:first-child { margin: 0 0 0.35rem; }
+
+/* Urnenfelder-Kulturen: Block über Eck. Das Feld rechts oben gehört dazu; der Spalt dazwischen wird gefüllt,
+   darunter bleibt der weisse Spalt als Trennlinie zum eigenen Block der Laugen-Melaun-Kultur. */
+.tafel td.winkel { vertical-align: bottom; }
+.tafel td.anschluss { position: relative; }
+.tafel td.anschluss::before {
+  content: "";
+  position: absolute;
+  inset: 0 100% 0 -5px; /* 4px Spalt plus 1px Überlappung gegen Haarlinien */
+  background: var(--feld);
+}
 
 /* Angaben je Region innerhalb eines Feldes: gleiche Spalten wie die Tabelle */
 .tafel .unter {
@@ -225,16 +221,6 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   position: absolute;
   left: 0;
   font-weight: bold;
-}
-
-/* nur für Screenreader */
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* Schieberegler über der Tafel (wird von tafel.js nur eingefügt, wenn die Tafel breiter ist als der Bildschirm).
