@@ -72,6 +72,17 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .buch p { margin: 0.45rem 0; }
 .klein { color: var(--muted); font-size: 0.85rem; }
 
+/* Unterseite Inhaltsverzeichnis */
+.inhalt { hyphens: auto; }
+.inhalt h1 { margin: 3rem 0 2.5rem; font-size: 1.65rem; font-weight: normal; line-height: 1.3; }
+.inhalt h2 { margin: 3.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 1.25rem; line-height: 1.35; }
+.inhalt h3 { margin: 2.25rem 0 0; font-size: 1.1rem; line-height: 1.35; }
+.inhalt h4 { margin: 1.5rem 0 0.35rem; padding-left: 2.5rem; font-size: 1rem; line-height: 1.4; }
+.inhalt .nr { float: left; width: 2.5rem; margin-left: -2.5rem; font-weight: normal; }
+.inhalt ul { margin: 0; padding-left: 3.5rem; font-size: 0.9rem; }
+.inhalt ul ul { padding-left: 1.25rem; font-size: 1em; }
+.inhalt li { margin: 0.15rem 0; overflow-wrap: anywhere; }
+
 /* Karte unten auf der Startseite: breiter als die Textspalte, mittig */
 .karte {
   position: relative;
@@ -339,4 +350,5 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   html { font-size: 100%; }
   .titel { margin: 2.25rem 0 2rem; font-size: 1.3rem; }
   .themen { font-size: 1rem; }
+  .inhalt ul { padding-left: 1.25rem; }
 }
