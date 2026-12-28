@@ -183,7 +183,8 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .tafel td.notiz { color: var(--muted); }
 .tafel td.leer { padding: 0; }
 .tafel b { font-size: 1.1em; }
-.tafel sup, .tafel th sup { color: var(--ziffer); font-size: 0.7em; line-height: 0; }
+.tafel sup, .tafel th sup { margin-left: 0.12em; color: var(--ziffer); font-size: 0.82rem; font-weight: bold; line-height: 0; vertical-align: 0.4em; }
+.tafel sup::before { content: "\2060"; } /* Ziffer bleibt beim Wort, auch nach einem Fragezeichen */
 .tafel .art { display: block; font-size: 0.92em; }
 .tafel .zeit { display: block; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
 .tafel .ort { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.92em; }
@@ -314,7 +315,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   letter-spacing: 0.04em;
   text-align: center;
 }
-.kopfzeile sup { color: var(--ziffer); font-size: 0.7em; line-height: 0; }
+.kopfzeile sup { margin-left: 0.12em; color: var(--ziffer); font-size: 0.82rem; font-weight: bold; line-height: 0; vertical-align: 0.4em; }
 /* Hülle um den Text breiter Felder (von tafel.js eingefügt); am Bildschirm ohne Wirkung */
 .haft { display: block; }
 
@@ -338,6 +339,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
     vertical-align: top;
   }
   /* Die Regionennamen stehen in der Leiste; die Kopfzeile der Tabelle bleibt für Vorleseprogramme erhalten, nimmt aber keinen Platz ein */
+  .mit-schieber .tafel th sup { display: none; } /* steht schon in der Kopfzeile */
   .mit-schieber .tafel th {
     height: 0;
     padding: 0;
