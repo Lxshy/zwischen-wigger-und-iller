@@ -134,6 +134,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   --feld: #efede6;
   --feldlinie: #d3cfc3;
   --frage: #8d897e;
+  --ziffer: #d00000; /* Fussnotenziffern in Tafel und Liste */
   margin-top: 3.5rem;
   padding-top: 2rem;
   border-top: 1px solid var(--line);
@@ -182,7 +183,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .tafel td.notiz { color: var(--muted); }
 .tafel td.leer { padding: 0; }
 .tafel b { font-size: 1.1em; }
-.tafel sup, .tafel th sup { font-size: 0.7em; line-height: 0; }
+.tafel sup, .tafel th sup { color: var(--ziffer); font-size: 0.7em; line-height: 0; }
 .tafel .art { display: block; font-size: 0.92em; }
 .tafel .zeit { display: block; margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
 .tafel .ort { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.92em; }
@@ -229,6 +230,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 }
 .fussnoten li::before {
   content: counter(fussnote) ")";
+  color: var(--ziffer);
   position: absolute;
   left: 0;
   font-weight: bold;
@@ -312,7 +314,7 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
   letter-spacing: 0.04em;
   text-align: center;
 }
-.kopfzeile sup { font-size: 0.7em; line-height: 0; }
+.kopfzeile sup { color: var(--ziffer); font-size: 0.7em; line-height: 0; }
 /* Hülle um den Text breiter Felder (von tafel.js eingefügt); am Bildschirm ohne Wirkung */
 .haft { display: block; }
 
